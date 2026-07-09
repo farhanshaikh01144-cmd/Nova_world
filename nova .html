@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA WORLD — Everything, One Place</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --bg:#0a0a0c;
+    --bg-elev:#131316;
+    --bg-card:#17171b;
+    --border:#2a2a30;
+    --text:#f5f5f7;
+    --text-dim:#9a9aa2;
+    --red:#ff3b30;
+    --orange:#ff9500;
+    --yellow:#ffcc00;
+    --green:#34c759;
+    --teal:#00c7be;
+    --blue:#0a84ff;
+    --purple:#af52de;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{font-family:'Space Grotesk', sans-serif;}
+
+  a{text-decoration:none; color:inherit;}
+
+  /* ===== NAV ===== */
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 48px;
+    position:sticky;
+    top:0;
+    background:rgba(10,10,12,0.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+    z-index:100;
+  }
+  .nav-links{display:flex; gap:36px; font-size:14px; font-weight:500; color:var(--text-dim);}
+  .nav-links a{transition:color .25s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-right{display:flex; align-items:center; gap:20px;}
+  .icon-btn{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; transition:all .25s;
+    color:var(--text-dim);
+  }
+  .icon-btn:hover{border-color:var(--teal); color:var(--teal); box-shadow:0 0 16px rgba(0,199,190,0.35);}
+
+  /* ===== LOGO ===== */
+  .logo-group{
+    display:flex; align-items:center; gap:14px;
+    animation: floatLogo 4.5s ease-in-out infinite;
+  }
+  @keyframes floatLogo{
+    0%,100%{ transform:translateY(0px); }
+    50%{ transform:translateY(-6px); }
+  }
+
+  .logo-wrap{
+    position:relative;
+    width:48px; height:48px;
+    flex-shrink:0;
+  }
+  .logo-ring{
+    width:100%; height:100%;
+    border-radius:50%;
+    background:conic-gradient(from 0deg,
+      var(--red), var(--orange), var(--yellow), var(--green),
+      var(--teal), var(--blue), var(--purple), var(--red));
+    animation: spinSlow 14s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.15));
+    padding:3px;
+  }
+  @keyframes spinSlow{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+  }
+  .logo-core{
+    width:100%; height:100%;
+    background:var(--bg);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .logo-glow{
+    position:absolute; inset:-8px;
+    border-radius:50%;
+    background:conic-gradient(from 0deg,
+      var(--red), var(--orange), var(--yellow), var(--green),
+      var(--teal), var(--blue), var(--purple), var(--red));
+    filter: blur(14px);
+    opacity:0.55;
+    z-index:-1;
+    animation: spinSlow 14s linear infinite, pulseGlow 3s ease-in-out infinite;
+  }
+  @keyframes pulseGlow{
+    0%,100%{ opacity:0.4; }
+    50%{ opacity:0.7; }
+  }
+  .bag-icon{
+    width:20px; height:20px;
+    stroke:var(--text);
+    z-index:2;
+  }
+
+  .brand{
+    font-size:20px; font-weight:700; letter-spacing:1px;
+    background:linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--teal), var(--blue), var(--purple), var(--red));
+    background-size:300% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer{
+    0%{ background-position:0% 50%; }
+    100%{ background-position:300% 50%; }
+  }
+  .brand-sub{
+    font-size:9px; letter-spacing:3px; color:var(--text-dim); font-weight:500;
+    margin-top:1px;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    padding:100px 24px 90px;
+    position:relative;
+  }
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:7px 16px; border-radius:100px;
+    border:1px solid var(--border);
+    background:var(--bg-elev);
+    font-size:12.5px; color:var(--text-dim); marger-bottom:28px;
+    margin-bottom:28px;
+  }
+  .dot-flash{ width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); animation:blink 1.8s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+  .hero-logo-big{
+    width:150px; height:150px;
+    position:relative;
+    margin-bottom:34px;
+    animation: floatLogo 4.5s ease-in-out infinite;
+  }
+  .hero-logo-big .logo-ring{ padding:6px; }
+  .hero-logo-big .bag-icon{ width:56px; height:56px; }
+
+  .hero h1{
+    font-size:56px; line-height:1.08; font-weight:700; max-width:800px;
+    margin-bottom:20px; letter-spacing:-1px;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(90deg, var(--orange), var(--yellow), var(--teal));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{
+    color:var(--text-dim); font-size:17px; max-width:520px; margin-bottom:36px; line-height:1.6;
+  }
+  .hero-ctas{ display:flex; gap:16px; }
+  .btn-primary{
+    padding:15px 32px; border-radius:12px; font-weight:600; font-size:15px;
+    background:linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--teal), var(--blue), var(--purple));
+    background-size:250% 100%;
+    color:#0a0a0c;
+    border:none; cursor:pointer;
+    transition:background-position .5s, transform .2s, box-shadow .3s;
+    box-shadow:0 0 0 rgba(255,255,255,0);
+  }
+  .btn-primary:hover{
+    background-position:100% 0;
+    transform:translateY(-2px);
+    box-shadow:0 8px 30px rgba(175,82,222,0.35);
+  }
+  .btn-secondary{
+    padding:15px 32px; border-radius:12px; font-weight:600; font-size:15px;
+    background:transparent; color:var(--text);
+    border:1px solid var(--border);
+    cursor:pointer; transition:all .25s;
+  }
+  .btn-secondary:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* ===== CATEGORY TAGS ===== */
+  .categories{
+    display:flex; flex-wrap:wrap; gap:12px; justify-content:center;
+    padding:0 24px 90px; max-width:900px; margin:0 auto;
+  }
+  .tag{
+    padding:10px 20px; border-radius:100px; font-size:13.5px; font-weight:600;
+    border:1px solid var(--border); cursor:pointer; transition:all .25s;
+    color:var(--text-dim);
+  }
+  .tag:nth-child(7n+1):hover{ border-color:var(--red); color:var(--red); box-shadow:0 0 16px rgba(255,59,48,0.3);}
+  .tag:nth-child(7n+2):hover{ border-color:var(--orange); color:var(--orange); box-shadow:0 0 16px rgba(255,149,0,0.3);}
+  .tag:nth-child(7n+3):hover{ border-color:var(--yellow); color:var(--yellow); box-shadow:0 0 16px rgba(255,204,0,0.3);}
+  .tag:nth-child(7n+4):hover{ border-color:var(--green); color:var(--green); box-shadow:0 0 16px rgba(52,199,89,0.3);}
+  .tag:nth-child(7n+5):hover{ border-color:var(--teal); color:var(--teal); box-shadow:0 0 16px rgba(0,199,190,0.3);}
+  .tag:nth-child(7n+6):hover{ border-color:var(--blue); color:var(--blue); box-shadow:0 0 16px rgba(10,132,255,0.3);}
+  .tag:nth-child(7n+7):hover{ border-color:var(--purple); color:var(--purple); box-shadow:0 0 16px rgba(175,82,222,0.3);}
+
+  /* ===== SECTION ===== */
+  .section{ padding:60px 48px 100px; max-width:1200px; margin:0 auto; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:36px;}
+  .section-head h2{ font-size:28px; font-weight:700; }
+  .section-head span{ color:var(--text-dim); font-size:13px; }
+  .see-all{ font-size:13px; font-weight:600; color:var(--teal); }
+
+  .grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:22px;
+  }
+  .card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:16px;
+    padding:20px; transition:all .3s; cursor:pointer; position:relative; overflow:hidden;
+  }
+  .card::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--red), var(--orange), var(--yellow), var(--green), var(--teal), var(--blue), var(--purple));
+    opacity:0; transition:opacity .3s;
+  }
+  .card:hover{ transform:translateY(-6px); border-color:#3a3a42; box-shadow:0 20px 40px rgba(0,0,0,0.4); }
+  .card:hover::before{ opacity:1; }
+  .card-img{
+    width:100%; height:150px; border-radius:10px; margin-bottom:16px;
+    background:linear-gradient(135deg, var(--bg-elev), #1e1e24);
+    display:flex; align-items:center; justify-content:center;
+    color:#3a3a42; font-size:12px;
+    overflow:hidden;
+  }
+  .card-img img{
+    width:100%; height:100%; object-fit:cover; display:block;
+    transition:transform .4s;
+  }
+  .card:hover .card-img img{ transform:scale(1.06); }
+  .card h3{ font-size:15px; font-weight:600; margin-bottom:6px; }
+  .card .price{ font-size:16px; font-weight:700; color:var(--text); }
+  .card .old-price{ font-size:12.5px; color:var(--text-dim); text-decoration:line-through; margin-left:8px; }
+  .order-btn{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    margin-top:14px; width:100%; padding:11px; border-radius:10px;
+    background:#25D366; color:#0a0a0c; font-weight:700; font-size:13.5px;
+    border:none; cursor:pointer; transition:all .25s;
+  }
+  .order-btn:hover{ filter:brightness(1.1); box-shadow:0 0 18px rgba(37,211,102,0.45); transform:translateY(-2px); }
+  .badge{
+    position:absolute; top:16px; right:16px; font-size:10px; font-weight:700;
+    padding:4px 9px; border-radius:100px; color:#0a0a0c;
+  }
+  .card:nth-child(1) .badge{ background:var(--green); }
+  .card:nth-child(2) .badge{ background:var(--orange); }
+  .card:nth-child(3) .badge{ background:var(--purple); }
+  .card:nth-child(4) .badge{ background:var(--teal); }
+
+  /* ===== STRIP ===== */
+  .strip{
+    display:flex; justify-content:center; gap:60px; padding:40px 24px;
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    flex-wrap:wrap;
+  }
+  .strip-item{ text-align:center; }
+  .strip-item .num{ font-size:26px; font-weight:700; }
+  .strip-item .label{ font-size:12px; color:var(--text-dim); margin-top:4px; }
+  .strip-item:nth-child(1) .num{ color:var(--red); }
+  .strip-item:nth-child(2) .num{ color:var(--orange); }
+  .strip-item:nth-child(3) .num{ color:var(--teal); }
+  .strip-item:nth-child(4) .num{ color:var(--purple); }
+
+  /* ===== FOOTER ===== */
+  footer{ padding:60px 48px 40px; border-top:1px solid var(--border); text-align:center; }
+  footer .brand{ font-size:18px; justify-content:center; display:inline-block; margin-bottom:10px;}
+  footer p{ color:var(--text-dim); font-size:13px; }
+
+  @media(max-width:900px){
+    .grid{ grid-template-columns:repeat(2,1fr); }
+    .hero h1{ font-size:38px; }
+    nav{ padding:16px 20px; }
+    .nav-links{ display:none; }
+    .section{ padding:40px 20px 70px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo-group">
+    <div class="logo-wrap">
+      <div class="logo-glow"></div>
+      <div class="logo-ring">
+        <div class="logo-core">
+          <svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 L4 7 V21 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2-2 V7 L18 2 Z"/>
+            <path d="M8 11 a4 4 0 0 0 8 0"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="brand">NOVA WORLD</div>
+      <div class="brand-sub">EVERYTHING · ONE PLACE</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#">Fashion</a>
+    <a href="#">Electronics</a>
+    <a href="#">Home</a>
+    <a href="#">Beauty</a>
+    <a href="#">Deals</a>
+  </div>
+  <div class="nav-right">
+    <div class="icon-btn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 L4 7 V21 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2-2 V7 L18 2 Z"/><path d="M8 11 a4 4 0 0 0 8 0"/></svg>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-logo-big">
+    <div class="logo-glow"></div>
+    <div class="logo-ring">
+      <div class="logo-core">
+        <svg class="bag-icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 L4 7 V21 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2-2 V7 L18 2 Z"/>
+          <path d="M8 11 a4 4 0 0 0 8 0"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <h1>Everything you need, <span class="accent">in one place.</span></h1>
+  <p>Fashion, electronics, beauty, home & more — curated from thousands of sellers, delivered with a premium experience that puts every category within reach.</p>
+</section>
+
+<div class="categories">
+  <div class="tag">Fashion</div>
+  <div class="tag">Electronics</div>
+  <div class="tag">Beauty & Care</div>
+  <div class="tag">Home & Living</div>
+  <div class="tag">Sports</div>
+  <div class="tag">Kids</div>
+  <div class="tag">Accessories</div>
+  <div class="tag">Footwear</div>
+  <div class="tag">Books</div>
+</div>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <h2>Trending right now</h2>
+      <span>Handpicked across every category</span>
+    </div>
+    <a class="see-all" href="#">See all →</a>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="badge">NEW</div>
+      <div class="card-img"><img src="images/sneakers.jpg" alt="Wool Runner Sneakers"></div>
+      <h3>Wool Runner Sneakers</h3>
+      <div class="price">₹4,999 <span class="old-price">₹6,499</span></div>
+      <a class="order-btn" target="_blank" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20order%3A%20Wool%20Runner%20Sneakers%20(%E2%82%B94%2C999)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1s-.7.9-.9 1-.4.2-.6.1a7.7 7.7 0 0 1-2.3-1.4 8.6 8.6 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.2-.5s0-.4-.1-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2.1 3.3 5.2 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 20.2 12 8.3 8.3 0 0 1 12 20.2z"/></svg>
+        Order Now
+      </a>
+    </div>
+    <div class="card">
+      <div class="badge">-30%</div>
+      <div class="card-img"><img src="images/bag.jpg" alt="Structured Chain Sling Bag"></div>
+      <h3>Structured Chain Sling Bag</h3>
+      <div class="price">₹1,899 <span class="old-price">₹2,699</span></div>
+      <a class="order-btn" target="_blank" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20order%3A%20Structured%20Chain%20Sling%20Bag%20(%E2%82%B91%2C899)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1s-.7.9-.9 1-.4.2-.6.1a7.7 7.7 0 0 1-2.3-1.4 8.6 8.6 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.2-.5s0-.4-.1-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2.1 3.3 5.2 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 20.2 12 8.3 8.3 0 0 1 12 20.2z"/></svg>
+        Order Now
+      </a>
+    </div>
+    <div class="card">
+      <div class="badge">TRENDING</div>
+      <div class="card-img"><img src="images/spoons.jpg" alt="Silicone Kitchen Spoon Set"></div>
+      <h3>Silicone Kitchen Spoon Set</h3>
+      <div class="price">₹699</div>
+      <a class="order-btn" target="_blank" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20order%3A%20Silicone%20Kitchen%20Spoon%20Set%20(%E2%82%B9699)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1s-.7.9-.9 1-.4.2-.6.1a7.7 7.7 0 0 1-2.3-1.4 8.6 8.6 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.2-.5s0-.4-.1-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2.1 3.3 5.2 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 20.2 12 8.3 8.3 0 0 1 12 20.2z"/></svg>
+        Order Now
+      </a>
+    </div>
+    <div class="card">
+      <div class="badge">BESTSELLER</div>
+      <div class="card-img"><img src="images/perfume.jpg" alt="Luxury Perfume Trio"></div>
+      <h3>Luxury Perfume Trio</h3>
+      <div class="price">₹3,499 <span class="old-price">₹4,999</span></div>
+      <a class="order-btn" target="_blank" href="https://wa.me/919999999999?text=Hi%2C%20I%20want%20to%20order%3A%20Luxury%20Perfume%20Trio%20(%E2%82%B93%2C499)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1s-.7.9-.9 1-.4.2-.6.1a7.7 7.7 0 0 1-2.3-1.4 8.6 8.6 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.2-.5s0-.4-.1-.5l-.9-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2.1 3.3 5.2 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 20.2 12 8.3 8.3 0 0 1 12 20.2z"/></svg>
+        Order Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo-group" style="justify-content:center; margin-bottom:12px;">
+    <div class="logo-wrap" style="width:36px;height:36px;">
+      <div class="logo-glow"></div>
+      <div class="logo-ring">
+        <div class="logo-core">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 2 L4 7 V21 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2-2 V7 L18 2 Z"/><path d="M8 11 a4 4 0 0 0 8 0"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="brand">NOVA WORLD</div>
+  </div>
+  <p>Everything Available in One Place · © 2026 Nova World</p>
+</footer>
+
+</body>
+</html>
